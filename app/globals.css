@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-gradient-to-br from-gray-950 via-gray-900 to-black text-white min-h-screen;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-purple-600 rounded-full; }
+}
+
+@layer components {
+  .glass { @apply backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl; }
+  .glass-card {
+    @apply glass hover:bg-white/10 transition-all duration-300 hover:scale-[1.02] hover:border-purple-500/50 cursor-pointer;
+  }
+  .neon-text { @apply text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500; }
+  .neon-border { @apply border border-cyan-500/50 shadow-[0_0_15px_rgba(34,211,238,0.3)]; }
+  .btn-primary {
+    @apply px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-lg font-semibold
+           shadow-lg shadow-purple-500/25 hover:shadow-purple-500/50 hover:scale-105
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost { @apply glass px-6 py-2.5 rounded-lg font-semibold hover:bg-white/10 transition-all duration-200; }
+  .input-field {
+    @apply w-full p-3 bg-black/50 border border-white/10 rounded-lg
+           focus:border-cyan-500 focus:outline-none focus:ring-1 focus:ring-cyan-500/50
+           placeholder:text-gray-600 transition-colors;
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(139, 92, 246, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(139, 92, 246, 0.6), 0 0 40px rgba(139, 92, 246, 0.3); }
+}
+.glow-animate { animation: glow-pulse 3s ease-in-out infinite; }
