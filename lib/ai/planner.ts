@@ -73,19 +73,23 @@ export async function generateWorkflowFromPrompt(idea: string): Promise<Workflow
   const data = await res.json()
   const raw = data.choices?.[0]?.message?.content ?? '{}'
 
-  let parsed: Workflow
+  let parsed: Partial<Workflow>
   try {
     parsed = JSON.parse(raw)
   } catch {
     return pickFallbackWorkflow(idea)
   }
 
-  return {
-    isPublic: false,
-    isPaid: false,
-    aiSummary: { enabled: false, prompt: '' },
-    ...parsed,
+  if (!parsed.id || !Array.isArray(parsed.steps)) {
+    return pickFallbackWorkflow(idea)
   }
+
+  return {
+    ...parsed,
+    isPublic: parsed.isPublic ?? false,
+    isPaid: parsed.isPaid ?? false,
+    aiSummary: parsed.aiSummary ?? { enabled: false, prompt: '' },
+  } as Workflow
 }
 
 function pickFallbackWorkflow(idea: string): Workflow {
